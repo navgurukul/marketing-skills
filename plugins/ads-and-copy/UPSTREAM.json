@@ -1,0 +1,53 @@
+{
+  "google-ads": {
+    "repo": "https://github.com/agencystew/claude-skills-google-ads",
+    "license": "Apache-2.0",
+    "commit": "838a4bfd105f272b5d4c6d73c14e01aca5aeb16e",
+    "skills": [
+      "budget-pacer",
+      "change-detective",
+      "channel-expansion-planner",
+      "client-proposal",
+      "competitor-messaging-analysis",
+      "conversion-lag-check",
+      "demand-ceiling-analyzer",
+      "google-ads-audit-sales-presentation",
+      "google-ads-script-creator",
+      "google-ads-skill-builder",
+      "gpt-to-skill",
+      "landing-page-design",
+      "landing-page-quick-audit",
+      "marketing-copywriting",
+      "negative-keyword-analyzer",
+      "new-client-onboarding",
+      "pmax-health-check",
+      "postclick-buyer-objections",
+      "postclick-copy-rewrite",
+      "postclick-experiment-brief",
+      "postclick-fix-first",
+      "postclick-message-match",
+      "ppc-account-health-check",
+      "ppc-business-profiler",
+      "ppc-change-analyzer",
+      "ppc-experiment-finder",
+      "ppc-report-narrator",
+      "ppc-strategic-audit",
+      "rsa-asset-writer",
+      "rsa-headline-generator",
+      "sales-intelligence",
+      "search-term-miner",
+      "weekly-client-report",
+      "weekly-pulse"
+    ]
+  },
+  "marketingskills": {
+    "repo": "https://github.com/coreyhaines31/marketingskills",
+    "license": "MIT",
+    "commit": "c5e5f93566137d298e76fa8049017703edfd8fac",
+    "skills": [
+      "copywriting",
+      "cro",
+      "product-marketing"
+    ]
+  }
+}

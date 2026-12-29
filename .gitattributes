@@ -1,0 +1,4 @@
+* text=auto eol=lf
+# Upstream copies stay byte for byte the same.
+plugins/ads-and-copy/skills/** -text
+plugins/ads-and-copy/LICENSES/** -text
