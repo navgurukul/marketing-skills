@@ -13,7 +13,7 @@ Not sure where to start? Ask for `/ads-and-copy:ad-to-page`.
 ## Install
 
 ```
-/plugin marketplace add git@github.com:navgurukul/marketing-skills.git
+/plugin marketplace add navgurukul/marketing-skills
 /plugin install ads-and-copy@navgurukul-marketing
 ```
 
