@@ -17,8 +17,15 @@ Not sure where to start? Ask for `/ads-and-copy:ad-to-page`.
 /plugin install ads-and-copy@navgurukul-marketing
 ```
 
-Then turn on auto-update for `navgurukul-marketing` in `/plugin` > Marketplaces. It is off by default for marketplaces
-that aren't Anthropic's.
+Then set up the daily update on that computer. On Windows, from a clone of this repo:
+
+```
+powershell -ExecutionPolicy Bypass -File scripts\update-laptop.ps1 -Install
+```
+
+GitHub Actions updates this repo but can't reach anyone's computer. Claude Code has its own auto-update (`/plugin` >
+Marketplaces), but it is switched off in sessions started by the desktop app, so this task does the job instead. It
+logs to `~/.claude/marketing-skills-update.log`. New versions load in sessions started after the update.
 
 ## How it stays up to date
 
