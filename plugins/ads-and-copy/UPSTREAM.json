@@ -2,7 +2,7 @@
   "google-ads": {
     "repo": "https://github.com/agencystew/claude-skills-google-ads",
     "license": "Apache-2.0",
-    "commit": "838a4bfd105f272b5d4c6d73c14e01aca5aeb16e",
+    "commit": "786f51639255f6ba236d2fc13ef8f60aec157103",
     "skills": [
       "budget-pacer",
       "change-detective",
@@ -15,6 +15,7 @@
       "google-ads-script-creator",
       "google-ads-skill-builder",
       "gpt-to-skill",
+      "keyword-research",
       "landing-page-design",
       "landing-page-quick-audit",
       "marketing-copywriting",
@@ -36,6 +37,7 @@
       "rsa-headline-generator",
       "sales-intelligence",
       "search-term-miner",
+      "seo-loop",
       "weekly-client-report",
       "weekly-pulse"
     ]
