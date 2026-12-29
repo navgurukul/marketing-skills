@@ -1,0 +1,12 @@
+{
+  "name": "navgurukul-marketing",
+  "owner": { "name": "NavGurukul" },
+  "description": "Google Ads and copywriting skills for NavGurukul, kept up to date from their open source repos.",
+  "plugins": [
+    {
+      "name": "ads-and-copy",
+      "source": "./plugins/ads-and-copy",
+      "description": "Google Ads workflows (PPC.io) plus product marketing, copywriting and CRO skills (Corey Haines), with a guide that ties ads to landing pages."
+    }
+  ]
+}

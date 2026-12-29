@@ -1,0 +1,21 @@
+{
+  "plugin": "plugins/ads-and-copy",
+  "sources": [
+    {
+      "name": "google-ads",
+      "path": "upstream/google-ads",
+      "repo": "https://github.com/agencystew/claude-skills-google-ads",
+      "license": "Apache-2.0",
+      "include": ["*"],
+      "exclude": []
+    },
+    {
+      "name": "marketingskills",
+      "path": "upstream/marketingskills",
+      "repo": "https://github.com/coreyhaines31/marketingskills",
+      "license": "MIT",
+      "include": ["product-marketing", "copywriting", "cro"],
+      "exclude": []
+    }
+  ]
+}

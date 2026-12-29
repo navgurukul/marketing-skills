@@ -1,0 +1,59 @@
+name: Update from upstream
+on:
+  schedule:
+    - cron: "47 0 * * *" # 06:17 IST every day
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: update
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TITLE: Upstream update needs a look
+      BRANCH: upstream-review
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          submodules: true
+      - name: Take the safe updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 scripts/test_sync.py
+          python3 scripts/sync.py --update
+          python3 scripts/sync.py --check
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Update skills from upstream" -m "$(git diff --cached --submodule=log -- upstream)"
+            git push origin HEAD:main
+          fi
+      - name: Hold back the risky ones for a person
+        run: |
+          issue=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number // empty')
+          if [ ! -f review.md ]; then
+            if [ -n "$issue" ]; then gh issue close "$issue" --comment "Nothing is waiting any more."; fi
+            exit 0
+          fi
+          {
+            echo "The daily update held these back. Our copy stays as it was until someone merges them."
+            echo
+            cat review.md
+            echo
+            echo "**If it looks fine:** [open a pull request from \`$BRANCH\`]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$BRANCH?expand=1) and merge it. This issue closes itself after the next run."
+          } > "$RUNNER_TEMP/body.md"
+          git checkout -q -B "$BRANCH"
+          python3 scripts/sync.py --update --accept-flagged
+          git add -A
+          if ! git diff --cached --quiet; then git commit -qm "Update skills from upstream (needs review)"; fi
+          git push -f origin "$BRANCH"
+          if [ -n "$issue" ]; then
+            gh issue edit "$issue" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh issue create --title "$TITLE" --body-file "$RUNNER_TEMP/body.md" --assignee abhishekgupta92
+          fi

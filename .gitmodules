@@ -1,0 +1,8 @@
+[submodule "upstream/google-ads"]
+	path = upstream/google-ads
+	url = https://github.com/agencystew/claude-skills-google-ads.git
+	branch = main
+[submodule "upstream/marketingskills"]
+	path = upstream/marketingskills
+	url = https://github.com/coreyhaines31/marketingskills.git
+	branch = main
